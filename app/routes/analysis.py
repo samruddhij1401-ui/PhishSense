@@ -1,4 +1,7 @@
+
 from flask import Blueprint, jsonify, request
+
+from app.services.analyzer import analyze_message as analyze_text_message
 
 
 analysis_bp = Blueprint("analysis", __name__)
@@ -23,11 +26,13 @@ def analyze_message():
             400,
         )
 
+    analysis = analyze_text_message(message)
+
     return jsonify(
         {
             "status": "success",
-            "risk_level": "low",
-            "indicators": [],
-            "explanation": "Placeholder analysis result.",
+            "risk_level": analysis["risk_level"],
+            "indicators": analysis["indicators"],
+            "explanation": analysis["explanation"],
         }
     )
