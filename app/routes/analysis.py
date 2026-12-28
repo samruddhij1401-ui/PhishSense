@@ -1,3 +1,4 @@
+from app.services.database import save_analysis
 
 from flask import Blueprint, jsonify, request
 
@@ -27,6 +28,7 @@ def analyze_message():
         )
 
     analysis = analyze_text_message(message)
+    save_analysis(analysis, len(message))
 
     return jsonify(
         {

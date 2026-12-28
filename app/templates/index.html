@@ -1,12 +1,738 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PhishSense</title>
+
+    <title>PhishSense | Security Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
 </head>
+
 <body>
-    <h1>Welcome to PhishSense!</h1>
-    <p>Stay alert. Stay safe online.</p>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <h2>PhishSense</h2>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active">▦ Overview</a>
+                <a href="#analyzer" class="nav-link">⌕ Message Analyzer</a>
+                <a href="#learning" class="nav-link">▤ Learning Centre</a>
+                <a href="#quiz" class="nav-link">✎ Cyber Quiz</a>
+                <a href="#progress" class="nav-link">◷ My Progress</a>
+                <a href="#about" class="nav-link">ⓘ About PhishSense</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Your digital safety matters.</p>
+                <span>Stay alert. Stay safe.</span>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="topbar">
+
+                <div>
+                    <h2>Security Overview</h2>
+                    <p>Your personal cybersecurity dashboard</p>
+                </div>
+
+                <div class="user-profile">
+                    <span>👤</span>
+                    <span>Welcome!</span>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <div>
+                    <p class="welcome-label">WELCOME TO PHISHSENSE</p>
+
+                    <h1>Your Digital Safety<br>
+                        Starts Here.</h1>
+
+                    <p>
+                        Analyze suspicious messages, understand warning signs,
+                        and build safer online habits.
+                    </p>
+
+                    <a href="#analyzer" class="primary-button">
+                        Analyze a Message →
+                    </a>
+                </div>
+
+                <div class="welcome-visual">
+                    <div class="shield">🛡️</div>
+                    <p>Stay protected. Stay informed.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-section">
+
+                <div class="stat-card">
+                    <p>Messages Checked</p>
+                    <h2 id="total-messages">--</h2>
+                    <span>Total analyzed messages</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Suspicious Messages</p>
+                    <h2 id="suspicious-messages">--</h2>
+                    <span>Messages with warning signs</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>High-Risk Messages</p>
+                    <h2 id="high-risk-messages">--</h2>
+                    <span>Messages with multiple warning signs</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Learning Progress</p>
+                    <h2 id="learning-progress">--</h2>
+                    <span>Your learning journey</span>
+                </div>
+
+            </section>
+
+
+            <!-- Analytics Graphs -->
+            
+<div class="chart-grid">
+
+    <!-- Graph 1: Analysis Activity -->
+    <div class="chart-card">
+        <h3>Analysis Activity</h3>
+        <p>Messages checked over time</p>
+
+        <div class="chart-container">
+            <canvas id="analysis-activity-chart"></canvas>
+        </div>
+    </div>
+
+
+    <!-- Graph 2: Risk Distribution -->
+    <div class="chart-card">
+        <h3>Risk Distribution</h3>
+        <p>Breakdown of analyzed messages</p>
+
+        <div class="chart-container">
+            <canvas id="risk-distribution-chart"></canvas>
+        </div>
+    </div>
+
+
+    <!-- Graph 3: Common Warning Signs -->
+    <div class="chart-card">
+        <h3>Common Warning Signs</h3>
+        <p>Frequently detected indicators</p>
+
+        <div class="chart-container">
+            <canvas id="warning-signs-chart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+
+            <!-- Message Analyzer -->
+            <section class="analyzer-section" id="analyzer">
+
+                <div class="section-heading">
+                    <h2>Check a Suspicious Message</h2>
+                    <p>Paste a message below to identify possible warning signs.</p>
+                </div>
+
+                <div class="analyzer-card">
+
+                    <label for="message-input">Your message</label>
+
+                    <textarea
+                        id="message-input"
+                        placeholder="Paste or type your message here..."
+                        rows="6"></textarea>
+
+                    <button id="analyze-button" type="button">
+                        Analyze Message →
+                    </button>
+
+                    <div id="analysis-result" aria-live="polite"></div>
+
+                    <p class="privacy-note">
+                        PhishSense provides awareness guidance, not a guarantee
+                        that a message is safe or fraudulent.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Activity -->
+            <section class="recent-section">
+
+                <div class="section-heading">
+                    <h2>Recent Activity</h2>
+                    <p>Your latest message analysis records will appear here.</p>
+                </div>
+
+                <div class="recent-card">
+                    <p>No analysis records yet.</p>
+                    <span>Analyze your first message to get started.</span>
+                </div>
+
+            </section>
+
+
+            <!-- Learning Centre Section -->
+
+<section id="learning" class="content-section">
+
+    <h2>Learning Centre</h2>
+
+    <p>
+        Explore cybersecurity topics, understand online threats,
+        and learn how to protect yourself.
+    </p>
+
+    <!-- Learning Centre Homepage -->
+    <div id="learning-home" class="learning-home">
+
+        <div class="learning-card">
+            <h3>01. What is Phishing?</h3>
+            <p>
+                Understand phishing, how it works, and how scammers
+                try to trick people online.
+            </p>
+            <button type="button" onclick="openLearningTopic('topic-phishing')">
+                Start Learning
+            </button>
+        </div>
+
+        <div class="learning-card">
+            <h3>02. Common Warning Signs</h3>
+            <p>
+                Learn to recognize suspicious messages, unexpected
+                rewards, urgent requests, and suspicious links.
+            </p>
+            <button type="button" onclick="openLearningTopic('topic-warning-signs')">
+                Start Learning
+            </button>
+        </div>
+
+        <div class="learning-card">
+            <h3>03. How to Stay Safe</h3>
+            <p>
+                Discover practical ways to protect your accounts
+                and personal information.
+            </p>
+            <button type="button" onclick="openLearningTopic('topic-safety')">
+                Start Learning
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Topic 1 -->
+    
+<div id="topic-phishing" class="learning-topic" hidden>
+
+    <button type="button" onclick="backToLearningHome()">
+        ← Back to Learning Centre
+    </button>
+
+    <h2>What is Phishing?</h2>
+
+    <p>
+        Phishing is a type of cyberattack in which someone
+        impersonates a trusted person or organization to trick
+        people into revealing sensitive information or taking
+        unsafe actions.
+    </p>
+
+    <h3>How Does Phishing Work?</h3>
+
+    <ol>
+        <li>An attacker creates a misleading message.</li>
+        <li>The message pretends to come from a trusted source.</li>
+        <li>It encourages the recipient to take an action.</li>
+        <li>The goal may be to obtain private information or access.</li>
+    </ol>
+
+    <h3>Common Types of Phishing</h3>
+
+    <ul>
+        <li><strong>Email phishing:</strong> Misleading emails pretending to come from trusted organizations.</li>
+        <li><strong>SMS phishing (Smishing):</strong> Suspicious text messages asking people to take action.</li>
+        <li><strong>Voice phishing (Vishing):</strong> Fraudulent phone calls impersonating trusted organizations.</li>
+        <li><strong>Spear phishing:</strong> Targeted messages designed for a particular person or organization.</li>
+    </ul>
+
+    <h3>Example of a Phishing Message</h3>
+
+    <div class="learning-card">
+        <p>
+            "Your account requires verification. Act immediately
+            to avoid losing access. Click the unexpected link
+            to continue."
+        </p>
+        <p><strong>Warning signs:</strong></p>
+        <ul>
+            <li>Urgent language.</li>
+            <li>Unexpected account-related request.</li>
+            <li>Pressure to click a link.</li>
+        </ul>
+    </div>
+
+    <h3>Remember</h3>
+
+    <p>
+        A message that looks professional is not automatically
+        trustworthy. Always verify unexpected requests through
+        official channels.
+    </p>
+
+    
+<h3>Related Video Lesson</h3>
+
+
+<div class="video-container">
+    <iframe
+        src="https://www.youtube-nocookie.com/embed/sg0kQYvTlnc?rel=0&modestbranding=1"
+        title="How to Avoid Phishing - CISA"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+</div>
+
+
+</div>
+
+
+    <!-- Topic 2 -->
+    
+<div id="topic-warning-signs" class="learning-topic" hidden>
+
+    <button type="button" onclick="backToLearningHome()">
+        ← Back to Learning Centre
+    </button>
+
+    <h2>Common Warning Signs of Phishing</h2>
+
+    <p>
+        Phishing messages often contain clues that help us
+        identify whether a message may be suspicious.
+        Learning these warning signs can help us stay safe online.
+    </p>
+
+    <h3>1. Urgent or Threatening Language</h3>
+    <p>
+        Messages may pressure you to act immediately by claiming
+        that your account will be blocked or that you will lose access.
+    </p>
+
+    <h3>2. Unexpected Rewards or Prizes</h3>
+    <p>
+        Be careful with unexpected messages claiming that you have
+        won a prize, gift, or lottery that you never entered.
+    </p>
+
+    <h3>3. Requests for Sensitive Information</h3>
+    <p>
+        Unexpected requests for passwords, OTPs, verification codes,
+        or banking details are serious warning signs.
+    </p>
+
+    <h3>4. Suspicious Links</h3>
+    <p>
+        A message may encourage you to visit an unfamiliar website.
+        Check the website address carefully and avoid opening
+        unexpected links.
+    </p>
+
+    <h3>5. Unknown or Unexpected Senders</h3>
+    <p>
+        Be cautious when a message comes from an unfamiliar sender
+        or an address that does not match the organization it claims
+        to represent.
+    </p>
+
+    <h3>Example</h3>
+
+    <div class="learning-card">
+        <p>
+            "Congratulations! You have won a free gift.
+            Claim your reward immediately by verifying your account."
+        </p>
+
+        <p><strong>Warning signs:</strong></p>
+        <ul>
+            <li>Unexpected reward.</li>
+            <li>Urgent request.</li>
+            <li>Request to verify an account.</li>
+        </ul>
+    </div>
+
+    <h3>Remember</h3>
+    <p>
+        One warning sign does not automatically prove a message
+        is phishing. Look at the overall context and verify
+        unexpected requests through official channels.
+    </p>
+
+    
+<h3>Related Video Lesson</h3>
+
+<div class="video-container">
+    <iframe
+        src="https://www.youtube-nocookie.com/embed/JlQovysQBn0"
+        title="Recognize and Report Phishing - CISA"
+        allowfullscreen>
+    </iframe>
+</div>
+
+
+</div>
+
+
+    <!-- Topic 3 -->
+    
+<div id="topic-safety" class="learning-topic" hidden>
+
+    <button type="button" onclick="backToLearningHome()">
+        ← Back to Learning Centre
+    </button>
+
+    <h2>How to Stay Safe from Phishing</h2>
+
+    <p>
+        Following a few simple cybersecurity practices can help
+        protect your accounts and personal information from
+        phishing attempts.
+    </p>
+
+    <h3>1. Verify the Sender</h3>
+    <p>
+        Check the sender's email address or phone number.
+        If a message claims to be from an organization,
+        contact that organization through its official website
+        or app.
+    </p>
+
+    <h3>2. Avoid Unexpected Links</h3>
+    <p>
+        Do not open unexpected links or attachments.
+        Instead, visit the organization's official website
+        by entering its address yourself.
+    </p>
+
+    <h3>3. Never Share Passwords or OTPs</h3>
+    <p>
+        Keep your passwords and verification codes private.
+        Do not share them in response to unexpected messages
+        or phone calls.
+    </p>
+
+    <h3>4. Use Strong and Unique Passwords</h3>
+    <p>
+        Use different passwords for different accounts.
+        A password manager can help you manage them securely.
+    </p>
+
+    <h3>5. Enable Two-Factor Authentication</h3>
+    <p>
+        Two-factor authentication adds another layer of
+        protection to your accounts.
+    </p>
+
+    <h3>6. Report Suspicious Messages</h3>
+    <p>
+        Use the report phishing or spam option provided by
+        your email or messaging service. Follow your
+        organization's reporting process when applicable.
+    </p>
+
+    <h3>Remember</h3>
+    <p>
+        Stay alert, verify unexpected requests, and never
+        rush into sharing personal information.
+    </p>
+
+    
+
+<h3>Related Video Lesson</h3>
+
+<div class="video-container">
+    <iframe
+        src="https://www.youtube-nocookie.com/embed/fgd-osFId00"
+        title="Four Easy Ways to Stay Safe Online - CISA"
+        allowfullscreen>
+    </iframe>
+</div>
+
+
+</div>
+
+
+
+            <!-- Cyber Quiz Section -->
+            <section id="quiz" class="content-section">
+
+                <h2>Cybersecurity Quiz</h2>
+
+                <p>
+                    Test your knowledge of phishing and online safety.
+                </p>
+
+                <form id="cyber-quiz">
+
+                    <div class="quiz-card">
+                        <h3>Question 1</h3>
+                        <p>What is phishing?</p>
+
+                        <label>
+                            <input type="radio" name="q1" value="a">
+                            A. A type of online scam
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q1" value="b">
+                            B. A programming language
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q1" value="c">
+                            C. A computer component
+                        </label>
+                    </div>
+
+
+                    <div class="quiz-card">
+                        <h3>Question 2</h3>
+                        <p>Which is a common phishing warning sign?</p>
+
+                        <label>
+                            <input type="radio" name="q2" value="a">
+                            A. A normal greeting
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q2" value="b">
+                            B. Urgent requests for personal information
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q2" value="c">
+                            C. A message from a known friend
+                        </label>
+                    </div>
+
+
+                    <div class="quiz-card">
+                        <h3>Question 3</h3>
+                        <p>What should you do with an unexpected suspicious link?</p>
+
+                        <label>
+                            <input type="radio" name="q3" value="a">
+                            A. Click it immediately
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q3" value="b">
+                            B. Forward it to everyone
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q3" value="c">
+                            C. Avoid opening it and verify the message
+                        </label>
+                    </div>
+
+
+                    <div class="quiz-card">
+                        <h3>Question 4</h3>
+                        <p>
+                            Should you share your OTP with someone claiming
+                            to be from your bank?
+                        </p>
+
+                        <label>
+                            <input type="radio" name="q4" value="a">
+                            A. Yes, if they ask politely
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q4" value="b">
+                            B. No, never share your OTP
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q4" value="c">
+                            C. Yes, if they know your name
+                        </label>
+                    </div>
+
+
+                    <div class="quiz-card">
+                        <h3>Question 5</h3>
+                        <p>How should you verify a suspicious bank message?</p>
+
+                        <label>
+                            <input type="radio" name="q5" value="a">
+                            A. Reply to the message
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q5" value="b">
+                            B. Click its provided link
+                        </label>
+
+                        <label>
+                            <input type="radio" name="q5" value="c">
+                            C. Contact the bank through its official channel
+                        </label>
+                    </div>
+
+
+                    <button type="submit" id="submit-quiz">
+                        Submit Quiz
+                    </button>
+
+                </form>
+
+                <div id="quiz-result" aria-live="polite"></div>
+
+            </section>
+
+
+            <!-- My Progress Section -->
+            <section id="progress" class="content-section">
+
+                <div class="section-heading">
+                    <h2>My Progress</h2>
+                    <p>Track your message analysis and cybersecurity learning activity.</p>
+                </div>
+
+                <!-- Progress Statistics -->
+                <div class="stats-section">
+
+                    <div class="stat-card">
+                        <p>Total Messages Checked</p>
+                        <h2 id="progress-total-messages">--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Suspicious Messages</p>
+                        <h2 id="progress-suspicious-messages">--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>High-Risk Messages</p>
+                        <h2 id="progress-high-risk-messages">--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Total Quizzes Attempted</p>
+                        <h2 id="progress-total-quizzes">--</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Average Quiz Score</p>
+                        <h2 id="progress-average-score">--</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Analysis History -->
+                <div class="recent-section">
+
+                    <div class="section-heading">
+                        <h2>Recent Message Analysis</h2>
+                        <p>Your five latest message analysis records.</p>
+                    </div>
+
+                    <div id="recent-analysis-list" class="recent-card">
+                        Loading analysis history...
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Quiz History -->
+                <div class="recent-section">
+
+                    <div class="section-heading">
+                        <h2>Recent Quiz Activity</h2>
+                        <p>Your five latest quiz attempts.</p>
+                    </div>
+
+                    <div id="recent-quiz-list" class="recent-card">
+                        Loading quiz history...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- About Section -->
+            <section id="about" class="content-section">
+
+                <h2>About PhishSense</h2>
+
+                <p>
+                    PhishSense is an educational cybersecurity awareness
+                    project designed to help users recognize suspicious
+                    messages and understand common phishing warning signs.
+                </p>
+
+                <p>
+                    Its analysis provides guidance based on common patterns
+                    and does not guarantee that a message is safe or fraudulent.
+                </p>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+                <p>© 2026 PhishSense | Learn. Detect. Stay Safe.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

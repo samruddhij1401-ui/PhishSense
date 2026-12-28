@@ -1,0 +1,753 @@
+
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0B1220;
+    color: #E5E7EB;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   2. SIDEBAR
+========================= */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #111C2E;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #26344A;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.logo h2 {
+    color: #F8FAFC;
+    font-size: 22px;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.menu-heading {
+    font-size: 11px;
+    color: #8492A6;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #AAB7CA;
+    padding: 13px;
+    border-radius: 9px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #19334A;
+    color: #22D3EE;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+    color: #D5DEEA;
+    font-size: 13px;
+}
+
+.sidebar-bottom span {
+    display: block;
+    color: #8492A6;
+    margin-top: 8px;
+}
+
+
+/* =========================
+   3. MAIN CONTENT
+========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 23px;
+}
+
+.topbar p {
+    color: #94A3B8;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #172438;
+    padding: 11px 16px;
+    border-radius: 10px;
+}
+
+
+/* =========================
+   4. WELCOME SECTION
+========================= */
+
+.welcome-section {
+    background: linear-gradient(120deg, #142B43, #25204A);
+    border: 1px solid #29415C;
+    border-radius: 18px;
+    padding: 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.welcome-label {
+    color: #22D3EE;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.welcome-section p {
+    color: #B8C5D8;
+    line-height: 1.7;
+    max-width: 530px;
+}
+
+.primary-button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 13px 20px;
+    background: #06B6D4;
+    color: #071522;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background: #67E8F9;
+    transform: translateY(-2px);
+}
+
+.welcome-visual {
+    text-align: center;
+    min-width: 160px;
+}
+
+.shield {
+    font-size: 95px;
+    filter: drop-shadow(0 0 20px #06B6D4);
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   5. STATISTICS CARDS
+========================= */
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #151F32;
+    border: 1px solid #26344A;
+    border-radius: 13px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.stat-card:hover,
+.chart-card:hover {
+    transform: translateY(-4px);
+    border-color: #087E9B;
+}
+
+.stat-card p {
+    color: #AAB7CA;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 15px 0 8px;
+    color: #22D3EE;
+}
+
+.stat-card span {
+    font-size: 11px;
+    color: #8492A6;
+}
+
+
+/* =========================
+   6. ANALYTICS GRAPHS
+========================= */
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.section-heading p {
+    color: #94A3B8;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.chart-card {
+    background: #151F32;
+    border: 1px solid #26344A;
+    border-radius: 13px;
+    padding: 22px;
+    min-width: 0;
+    transition: 0.3s;
+}
+
+.chart-card h3 {
+    font-size: 16px;
+}
+
+.chart-card p {
+    color: #94A3B8;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.chart-placeholder {
+    min-height: 190px;
+    display: grid;
+    place-items: center;
+    margin-top: 20px;
+    border: 1px dashed #3A4C65;
+    border-radius: 10px;
+    color: #8492A6;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+}
+
+.chart-card:last-child {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================
+   7. MESSAGE ANALYZER
+========================= */
+
+.analyzer-section {
+    margin-bottom: 35px;
+    scroll-margin-top: 25px;
+}
+
+.analyzer-card {
+    background: #151F32;
+    border: 1px solid #26344A;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.analyzer-card label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.analyzer-card textarea {
+    width: 100%;
+    background: #0B1220;
+    color: #E5E7EB;
+    border: 1px solid #34445D;
+    border-radius: 9px;
+    padding: 15px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.analyzer-card textarea:focus {
+    border-color: #06B6D4;
+}
+
+.analyzer-card button {
+    margin-top: 17px;
+    padding: 13px 22px;
+    background: #06B6D4;
+    color: #071522;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.analyzer-card button:hover {
+    background: #67E8F9;
+}
+
+.privacy-note {
+    color: #8492A6;
+    font-size: 11px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+#analysis-result {
+    margin-top: 20px;
+}
+
+
+/* =========================
+   8. RECENT ACTIVITY
+========================= */
+
+.recent-section {
+    margin-bottom: 35px;
+}
+
+.recent-card {
+    background: #151F32;
+    border: 1px solid #26344A;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.recent-card p {
+    font-size: 14px;
+}
+
+.recent-card span {
+    display: block;
+    color: #8492A6;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+
+/* =========================
+   9. FOOTER
+========================= */
+
+footer {
+    border-top: 1px solid #26344A;
+    padding-top: 20px;
+    color: #8492A6;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =========================
+   10. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+    .stats-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .welcome-visual {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .stats-section,
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card:last-child {
+        grid-column: auto;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 30px;
+    }
+}
+
+/* =========================
+   11. ANALYSIS RESULT CARD
+========================= */
+
+.analysis-result-card {
+    background: #101B2D;
+    border: 1px solid #34445D;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 15px;
+}
+
+.analysis-result-card h3 {
+    color: #F8FAFC;
+    margin-bottom: 16px;
+}
+
+.analysis-result-card .risk-level {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 7px;
+    background: #26344A;
+    color: #22D3EE;
+    font-weight: 600;
+    text-transform: capitalize;
+    margin-bottom: 15px;
+}
+
+.analysis-result-card p {
+    color: #B8C5D8;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.analysis-result-card h4 {
+    margin: 18px 0 10px;
+    color: #F8FAFC;
+}
+
+.analysis-result-card ul {
+    padding-left: 22px;
+    color: #FBBF24;
+    line-height: 1.9;
+}
+
+#analyze-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.risk-level.low {
+    background: #123B32;
+    color: #4ADE80;
+}
+
+.risk-level.suspicious {
+    background: #49351A;
+    color: #FBBF24;
+}
+
+.risk-level.high {
+    background: #491F2A;
+    color: #F87171;
+}
+
+/* Learning Centre Section */
+
+.content-section {
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.content-section h2 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.content-section > p {
+    color: #aab4c8;
+    margin-bottom: 25px;
+}
+
+.learning-card {
+    background: #18243a;
+    border: 1px solid #293750;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.learning-card h3 {
+    color: #35c6e6;
+    margin-bottom: 10px;
+}
+
+.learning-card p {
+    color: #c5cede;
+    line-height: 1.6;
+}
+/* Cyber Quiz Section */
+
+.quiz-card {
+    background: #18243a;
+    border: 1px solid #293750;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.quiz-card h3 {
+    color: #35c6e6;
+    margin-bottom: 12px;
+}
+
+.quiz-card p {
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.quiz-card label {
+    display: block;
+    color: #c5cede;
+    margin: 14px 0;
+    cursor: pointer;
+}
+
+.quiz-card input[type="radio"] {
+    margin-right: 10px;
+    accent-color: #35c6e6;
+}
+
+#submit-quiz {
+    background: #35c6e6;
+    color: #101a2c;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#quiz-result {
+    margin-top: 20px;
+    color: #ffffff;
+    font-weight: bold;
+}
+/* ==========================================
+   CHART CONTAINERS
+========================================== */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 260px;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+/* Learning Centre Video */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    aspect-ratio: 16 / 9;
+    margin: 20px 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ==========================================
+   12. LEARNING CENTRE - HOMEPAGE DESIGN
+========================================== */
+
+/* Learning topic card layout */
+
+.learning-home {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+/* Individual topic cards */
+
+.learning-home .learning-card {
+    position: relative;
+    background: linear-gradient(145deg, #182940, #131F33);
+    border: 1px solid #2B3D56;
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 0;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+}
+
+/* Card hover effect */
+
+.learning-home .learning-card:hover {
+    transform: translateY(-7px);
+    border-color: #22D3EE;
+    box-shadow: 0 10px 30px rgba(6, 182, 212, 0.12);
+}
+
+/* Topic headings */
+
+.learning-home .learning-card h3 {
+    color: #22D3EE;
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+/* Topic descriptions */
+
+.learning-home .learning-card p {
+    color: #AAB7CA;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+/* Start Learning buttons */
+
+.learning-home .learning-card button {
+    margin-top: auto;
+    padding: 11px 19px;
+    background: linear-gradient(90deg, #06B6D4, #22D3EE);
+    color: #071522;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.learning-home .learning-card button:hover {
+    background: #67E8F9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(34, 211, 238, 0.2);
+}
+
+/* Responsive card layout */
+
+@media (max-width: 1000px) {
+    .learning-home {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .learning-home {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-home .learning-card {
+        min-height: 200px;
+    }
+}
