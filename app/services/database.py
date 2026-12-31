@@ -4,22 +4,31 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone
 
+from flask import current_app, has_app_context
+
 
 # Find the main project folder
 BASE_DIR = Path(__file__).resolve().parents[2]
 
-# Database location
+# Default database location
 DATABASE_DIR = BASE_DIR / "instance"
 DATABASE_PATH = DATABASE_DIR / "phishsense.db"
 
 
-# 1. Connect to the database
+# 1. Connect to the configured database
 def get_db_connection():
 
-    # Create instance folder if it doesn't exist
-    DATABASE_DIR.mkdir(exist_ok=True)
+    if has_app_context():
+        database_path = Path(
+            current_app.config.get("DATABASE", DATABASE_PATH)
+        )
+    else:
+        database_path = DATABASE_PATH
 
-    connection = sqlite3.connect(DATABASE_PATH)
+    # Create the database folder if needed
+    database_path.parent.mkdir(parents=True, exist_ok=True)
+
+    connection = sqlite3.connect(database_path)
 
     # Return rows in dictionary-like format
     connection.row_factory = sqlite3.Row
@@ -33,8 +42,6 @@ def init_db():
     connection = get_db_connection()
 
     try:
-
-        # Create message analysis table
         connection.execute("""
             CREATE TABLE IF NOT EXISTS analysis_history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -46,7 +53,6 @@ def init_db():
             )
         """)
 
-        # Create quiz history table
         connection.execute("""
             CREATE TABLE IF NOT EXISTS quiz_history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -68,7 +74,6 @@ def save_analysis(analysis, message_length):
     connection = get_db_connection()
 
     try:
-
         cursor = connection.execute("""
             INSERT INTO analysis_history (
                 risk_level,
@@ -100,7 +105,6 @@ def get_analysis_history():
     connection = get_db_connection()
 
     try:
-
         rows = connection.execute("""
             SELECT *
             FROM analysis_history
@@ -110,12 +114,8 @@ def get_analysis_history():
         history = []
 
         for row in rows:
-
             record = dict(row)
-
-            # Convert JSON indicators back into a Python list
             record["indicators"] = json.loads(record["indicators"])
-
             history.append(record)
 
         return history
@@ -130,7 +130,6 @@ def save_quiz_result(score, total_questions):
     connection = get_db_connection()
 
     try:
-
         cursor = connection.execute("""
             INSERT INTO quiz_history (
                 score,
@@ -158,7 +157,6 @@ def get_quiz_history():
     connection = get_db_connection()
 
     try:
-
         rows = connection.execute("""
             SELECT *
             FROM quiz_history
@@ -168,9 +166,7 @@ def get_quiz_history():
         history = []
 
         for row in rows:
-
-            record = dict(row)
-            history.append(record)
+            history.append(dict(row))
 
         return history
 
